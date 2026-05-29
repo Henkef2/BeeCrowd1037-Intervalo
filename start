@@ -1,0 +1,33 @@
+import java.io.IOException;
+import java.util.Scanner;
+import java.util.Locale;
+
+// The main method must be in a class named "Main".
+class Main {
+    public static void main(String[] args) throws IOException {
+
+// Garante que o Scanner leia pontos em vez de vírgulas
+        Locale.setDefault(Locale.US);
+        Scanner input = new Scanner(System.in);
+
+// 1. Mudado para nextDouble(), pois o valor pode ser decimal
+        double n = input.nextDouble();  
+        
+        // 2. Uso correto dos operadores de comparação e colchetes no texto
+        if (n >= 0 && n <=25 ) {
+            System.out.println( "Intervalo [0,25]" );
+        } else if (n >= 25 && n <=50 ) { // 'n > 25' pega qualquer valor acima de 25
+            System.out.println( "Intervalo (25,50]" );
+        } else if (n >= 50 && n <=75 ) {
+            System.out.println( "Intervalo (50,75]" );
+        } else if (n >= 75 && n <=100 ) {
+            System.out.println( "Intervalo (75,100]" );
+        } else {
+            // 3. Caso não entre em nenhum intervalo anterior
+            System.out.println("Fora de intervalo");
+        }
+
+        input.close();
+
+    }
+}
